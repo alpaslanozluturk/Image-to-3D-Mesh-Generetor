@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+
+# Colab
+.ipynb_checkpoints/
+
+# Model weights / large artifacts
+*.ckpt
+*.safetensors
+*.pth
+*.pt
+*.bin
+
+# Generated 3D / image outputs
+*.glb
+*.obj
+*.ply
+*.stl
+generated/
+outputs/
+
+# Secrets
+.env
+*.env
+credentials.json
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db
+

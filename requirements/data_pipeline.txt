@@ -1,0 +1,12 @@
+# Data pipeline stage: segmentation (SAM 2.1) + depth (Depth Anything V2) +
+# 3D asset preprocessing utilities. Verified against current Hugging Face /
+# GitHub state as of 2026-06-30 -- re-check before reusing in a later build
+# session, this field moves weekly (see CLAUDE.md working agreements).
+#
+# torch/torchvision/pillow/numpy/trimesh/pandas are intentionally NOT
+# pinned here. notebooks/02_data_pipeline.ipynb installs each only if
+# missing (and only force-upgrades transformers, which genuinely needs a
+# recent version for Sam2Model) -- force-upgrading the others mid-session
+# has broken Colab's own preinstalled, version-pinned packages twice
+# (Pillow's split-version ImportError, pandas vs. cudf-cu12/dask-cudf-cu12).
+transformers>=4.56

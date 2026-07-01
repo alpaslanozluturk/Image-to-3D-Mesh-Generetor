@@ -1,0 +1,3 @@
+# Populated when notebooks/04_inference_trellis.ipynb is built (current
+# TRELLIS / TRELLIS.2 release and weight availability need to be
+# re-verified first — see CLAUDE.md working agreements).

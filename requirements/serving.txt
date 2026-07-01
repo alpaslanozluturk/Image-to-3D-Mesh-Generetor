@@ -1,0 +1,3 @@
+# Populated when notebooks/08_ray_serve_api_prototype.ipynb is built
+# (Ray Serve + pyngrok versions need to be verified against the live
+# Colab Python/CUDA environment first — see CLAUDE.md working agreements).

@@ -1,0 +1,30 @@
+# Hunyuan3D stage: image-to-3D shape (+ optional PBR texture) generation.
+# Verified against the current Tencent-Hunyuan/Hunyuan3D-2 GitHub repo as
+# of 2026-07-01 -- re-check before reusing in a later build session, this
+# field moves weekly (see CLAUDE.md working agreements).
+#
+# Hunyuan3D-2 (not 2.1) was chosen: it offers mini/turbo/standard variants
+# that fit T4/L4 VRAM tiers (6GB shape-only, 16GB combined with texture),
+# whereas 2.1's PBR pipeline needs ~29GB combined, ships only one
+# (non-distilled) variant, and pins an older torch/CUDA build. Re-evaluate
+# 2.1 once a lower-VRAM variant exists or a larger GPU tier is the target.
+#
+# There is no flat pip-installable package for Hunyuan3D-2 -- it's cloned
+# from GitHub and installed with the upstream repo's own requirements.txt
+# plus `pip install -e .` (see notebooks/03_inference_hunyuan3d.ipynb).
+# This file intentionally does not duplicate that list, to avoid drift;
+# it only notes the constraint this project adds on top.
+#
+# torch/torchvision are NOT pinned down to the upstream repo's tested
+# 2.5.1+cu124 -- force-downgrading mid-session has broken other packages
+# in this project before (see notebooks/02_data_pipeline.ipynb history).
+# Shape-only generation is pure PyTorch and is expected to work against a
+# newer torch; the PBR texture stage compiles a CUDA rasterizer and is
+# more exposed to version mismatches, so it's wrapped in a try/except
+# with a graceful fallback to the shape-only mesh in the notebook.
+#
+# License: Tencent Hunyuan 3D 2.0 Community License -- permits commercial
+# use with conditions (no reselling/re-claiming the pretrained weights,
+# comply with Tencent's acceptable use policy), but explicitly EXCLUDES
+# the EU, UK, and South Korea from its licensed territory. Re-verify this
+# is acceptable for this project's deployment region before production use.
